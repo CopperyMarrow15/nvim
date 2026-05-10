@@ -17,8 +17,10 @@ vim.opt.expandtab = false
 vim.g.autoformat = false
 
 -- Set shell to clang64
-vim.opt.shell = "C:/msys64/usr/bin/bash.exe"
-vim.opt.shellcmdflag = "--login -i -c"
+if vim.fn.filereadable("C:/msys64/usr/bin/bash.exe") == 1 then
+	vim.opt.shell = "C:/msys64/usr/bin/bash.exe"
+	vim.opt.shellcmdflag = "--login -i -c"
+end
 
 --[[
 -- Set shell to PowerShell
