@@ -20,6 +20,8 @@ vim.g.autoformat = false
 if vim.fn.filereadable("C:/msys64/usr/bin/bash.exe") == 1 then
 	vim.opt.shell = "C:/msys64/usr/bin/bash.exe"
 	vim.opt.shellcmdflag = "--login -i -c"
+elseif vim.fn.filereadable("/usr/bin/zsh") == 1 then
+	vim.opt.shell = "/usr/bin/zsh"
 end
 
 --[[
@@ -38,7 +40,6 @@ vim.opt.shellcmdflag = '-NoLogo -ExecutionPolicy RemoteSigned -Command'
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.spell = true
-vim.opt.relativenumber = false
 
 -- Remap arrow keys in Insert mode for screen line/character navigation
 vim.api.nvim_set_keymap("i", "<Up>", "<C-o>gk", {})
@@ -46,3 +47,4 @@ vim.api.nvim_set_keymap("i", "<Down>", "<C-o>gj", {})
 
 -- Wrap with arrow keys
 vim.opt.whichwrap:append("<,>,[,]")
+
