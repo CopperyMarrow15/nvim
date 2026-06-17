@@ -16,25 +16,14 @@ vim.opt.expandtab = false
 -- Prevent reformatting on save
 vim.g.autoformat = false
 
--- Set shell to clang64
-if vim.fn.filereadable("C:/msys64/usr/bin/bash.exe") == 1 then
-	vim.opt.shell = "C:/msys64/usr/bin/bash.exe"
-	vim.opt.shellcmdflag = "--login -i -c"
-elseif vim.fn.filereadable("/usr/bin/zsh") == 1 then
+-- Set shell
+if vim.fn.executable("/usr/bin/zsh") == 1 then
 	vim.opt.shell = "/usr/bin/zsh"
-end
-
---[[
--- Set shell to PowerShell
-if vim.fn.executable("pwsh") == 1 then
+elseif vim.fn.executable("pwsh") == 1 then
 	vim.opt.shell = "pwsh" -- Use "pwsh" for PowerShell 7+
 elseif vim.fn.executable("powershell") == 1 then
 	vim.opt.shell = "powershell" -- Use "powershell" for Windows PowerShell 5.1
 end
-]]
-
--- Setting shell command flags for better compatibility
-vim.opt.shellcmdflag = '-NoLogo -ExecutionPolicy RemoteSigned -Command'
 
 -- Other options
 vim.opt.wrap = true
@@ -48,3 +37,7 @@ vim.api.nvim_set_keymap("i", "<Down>", "<C-o>gj", {})
 -- Wrap with arrow keys
 vim.opt.whichwrap:append("<,>,[,]")
 
+-- Copilot
+if vim.fn.has("win32") == 1 then
+  vim.g.copilot_node_command = "node"
+end
