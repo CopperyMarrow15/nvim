@@ -41,3 +41,6 @@ vim.opt.whichwrap:append("<,>,[,]")
 if vim.fn.has("win32") == 1 then
   vim.g.copilot_node_command = "node"
 end
+
+-- Remove syntax highlighting performance cap
+vim.opt.synmaxcol = 0
